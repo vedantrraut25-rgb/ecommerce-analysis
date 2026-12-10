@@ -10,6 +10,7 @@ data/raw/*.csv
    ├──► notebook/02_core_table_profile.ipynb    # Core table profiling & FK integrity checks
    ├──► notebook/03_sales_and_rfm_analysis.ipynb# Timeline audit, KPIs, cohorts, RFM & CSV exports
    │        └──► data/processed/*.csv           # Power BI-ready clean fact, dim & mart tables
+   │                 └──► src/generate_report_charts.py # Executive PNG charts -> reports/figures/
    └──► sql/
             ├── 01_create_raw_schema.sql        # MySQL raw_* schema
             ├── 02_load_raw_data.sql            # LOAD DATA LOCAL INFILE with NULLIF & LF/CRLF handling
@@ -17,6 +18,12 @@ data/raw/*.csv
             ├── 04_sales_product_analysis.sql   # Sales, category, geography, payment & SLA queries
             └── 05_customer_rfm_analysis.sql    # Repeat rate, cohorts & mart_customer_rfm table
 ```
+
+## Reports & Portfolio Docs
+
+- **Executive BI Report & Recommendations:** [reports/business_insights_report.md](reports/business_insights_report.md)
+- **Power BI Data Model & DAX Guide:** [docs/powerbi_model_and_dax.md](docs/powerbi_model_and_dax.md)
+- **LinkedIn Portfolio Post Draft:** [docs/linkedin_post_draft.md](docs/linkedin_post_draft.md)
 
 ## Key Data Quality Findings & Modeling Rules
 
@@ -38,6 +45,6 @@ data/raw/*.csv
 
 ## How to Reproduce
 
-1. **Python pipeline:** Place the Olist CSVs in `data/raw/` and run `notebook/01_data_profile.ipynb`, `02_core_table_profile.ipynb`, and `03_sales_and_rfm_analysis.ipynb` to generate Power BI-ready exports in `data/processed/`.
+1. **Python pipeline:** Place the Olist CSVs in `data/raw/`, run `notebook/01_data_profile.ipynb`, `02_core_table_profile.ipynb`, and `03_sales_and_rfm_analysis.ipynb` to generate Power BI-ready exports in `data/processed/`, then run `python src/generate_report_charts.py` to refresh `reports/figures/`.
 2. **MySQL 8.0 pipeline:** Run `sql/01_create_raw_schema.sql` through `sql/05_customer_rfm_analysis.sql` in order (with `--local-infile=1` enabled for `02_load_raw_data.sql`).
 3. **Power BI:** Connect to `data/processed/` (or the MySQL tables `fact_orders_clean` and `mart_customer_rfm`) using the model and DAX measures in [docs/powerbi_model_and_dax.md](docs/powerbi_model_and_dax.md).
