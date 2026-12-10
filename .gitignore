@@ -1,0 +1,15 @@
+# Raw and derived data stay out of Git
+/data/raw/
+/data/processed/
+
+# Notebook checkpoints and Python cache
+**/.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Local environments and secrets
+.venv/
+env/
+.env
+.env.*
+!.env.example
