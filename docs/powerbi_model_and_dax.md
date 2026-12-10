@@ -136,6 +136,31 @@ DIVIDE ( [Repeat Customers], COUNTROWS ( mart_customer_rfm ) )
 
 RFM Segment GMV =
 SUM ( mart_customer_rfm[monetary_gmv] )
+
+// --- Item-Level Measures (required when slicing by dim_products_clean) ---
+Item Product Revenue =
+CALCULATE (
+    SUM ( fact_order_items_enriched[item_price] ),
+    fact_orders_clean[is_delivered] = 1
+)
+
+Item Freight Revenue =
+CALCULATE (
+    SUM ( fact_order_items_enriched[freight_value] ),
+    fact_orders_clean[is_delivered] = 1
+)
+
+Item Units Sold =
+CALCULATE (
+    COUNTROWS ( fact_order_items_enriched ),
+    fact_orders_clean[is_delivered] = 1
+)
+
+Category Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_order_items_enriched[order_id] ),
+    fact_orders_clean[is_delivered] = 1
+)
 ```
 
 ---
